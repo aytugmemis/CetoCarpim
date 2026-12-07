@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#161124">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Çarpım Atölyesi">
   <meta name="description" content="Tam sayılarda çarpmanın işaret kurallarını öğren ve alıştırmalarla pekiştir.">
@@ -11,8 +11,8 @@
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script src="./app.js?v=2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script src="./app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -44,10 +44,6 @@
             <a class="primary secondary-button" href="#duello">1’e 1 oyna</a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <span class="spark one">✦</span><span class="spark two">✧</span>
-          <span class="tile minus">−</span><span class="tile times">×</span><span class="tile plus">+</span>
-        </div>
       </div>
     </section>
 
@@ -57,11 +53,6 @@
           <p class="eyebrow"><span aria-hidden="true">✳</span> SAYILAR VE İŞLEMLER</p>
           <h1>Tam sayılarda<br>çarpma<span>.</span></h1>
           <p>İşareti belirle, sayıları çarp.<br>Öğrendiklerini 10 soruyla pekiştir.</p>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <span class="spark one">✦</span><span class="spark two">✧</span>
-          <span class="tile minus">−</span><span class="tile times">×</span><span class="tile plus">+</span>
-          <span class="art-dots">· · ·</span>
         </div>
       </div>
 
@@ -76,6 +67,15 @@
 
       <div class="practice-layout">
         <article class="card quiz">
+          <div id="practice-score" class="score-panel" aria-label="Alıştırma skoru">
+            <dl class="score-metrics">
+              <div><dt>Puan</dt><dd data-stat="points">0</dd></div>
+              <div><dt>Doğru</dt><dd data-stat="correct">0</dd></div>
+              <div><dt>Yanlış</dt><dd data-stat="wrong">0</dd></div>
+              <div><dt>Seri</dt><dd data-stat="streak">0</dd></div>
+            </dl>
+            <div class="combo-effect" aria-hidden="true"></div>
+          </div>
           <div id="question-panel">
             <div class="quiz-top">
               <span id="question-count" class="quiz-label">SORU 1 / 10</span>
@@ -98,7 +98,7 @@
           </div>
         </article>
 
-        <aside class="practice-aside" aria-label="İşaret özeti ve tur bilgileri">
+        <aside class="practice-aside" aria-label="İşaret özeti">
           <section class="card rule-card">
             <div class="mini-icon" aria-hidden="true">±</div>
             <h3>İşaret özeti</h3>
@@ -107,9 +107,9 @@
             <div class="rule-line"><span>Sıfırla çarpma</span><strong class="neutral">0 Sıfır</strong></div>
             <a href="#kurallar">Kuralları incele <span aria-hidden="true">→</span></a>
           </section>
-          <section class="card session-card">
-            <span class="session-icon" aria-hidden="true">✓</span>
-            <div><h3>Bu turda doğru</h3><p><strong id="round-correct">0</strong> / 10</p></div>
+          <section class="card rule-card scoring">
+            <h3>Seri bonusu</h3>
+            <p>İlk doğru cevap 10 puan. Art arda her doğru cevap bir öncekinden 5 puan fazla kazandırır. Yanlış cevap seriyi sıfırlar.</p>
           </section>
         </aside>
       </div>
@@ -118,11 +118,29 @@
     <section id="duello" class="view secondary" hidden>
       <p class="eyebrow">60 SANİYELİK TURLAR</p>
       <h1 tabindex="-1">1’e 1<span>.</span></h1>
-      <p>Aynı cihazda sırayla oyna. Her doğru cevap 1 puan. En çok puanı alan kazanır.</p>
+      <p>Aynı cihazda sırayla oyna. Bir seride doğru cevaplar 10, 15, 20 puan diye artar. Yanlış cevap seriyi bitirir. En çok puanı alan kazanır.</p>
       <div class="card quiz duel-card">
         <div class="duel-scores" aria-label="Skor tablosu">
-          <div>1. oyuncu <strong id="score-one">0</strong></div>
-          <div>2. oyuncu <strong id="score-two">0</strong></div>
+          <div id="duel-score-1" class="score-panel">
+            <h2>1. oyuncu</h2>
+            <dl class="score-metrics">
+              <div><dt>Puan</dt><dd data-stat="points">0</dd></div>
+              <div><dt>Doğru</dt><dd data-stat="correct">0</dd></div>
+              <div><dt>Yanlış</dt><dd data-stat="wrong">0</dd></div>
+              <div><dt>Seri</dt><dd data-stat="streak">0</dd></div>
+            </dl>
+            <div class="combo-effect" aria-hidden="true"></div>
+          </div>
+          <div id="duel-score-2" class="score-panel">
+            <h2>2. oyuncu</h2>
+            <dl class="score-metrics">
+              <div><dt>Puan</dt><dd data-stat="points">0</dd></div>
+              <div><dt>Doğru</dt><dd data-stat="correct">0</dd></div>
+              <div><dt>Yanlış</dt><dd data-stat="wrong">0</dd></div>
+              <div><dt>Seri</dt><dd data-stat="streak">0</dd></div>
+            </dl>
+            <div class="combo-effect" aria-hidden="true"></div>
+          </div>
         </div>
         <div id="duel-intermission" class="result">
           <h2 id="duel-status" tabindex="-1">1. oyuncu hazır mı?</h2>
@@ -160,6 +178,7 @@
       <div class="lesson-grid stats">
         <article class="card lesson"><h2>Cevaplanan soru</h2><strong id="total-answers">0</strong></article>
         <article class="card lesson"><h2>Doğru cevap</h2><strong id="total-correct">0</strong></article>
+        <article class="card lesson"><h2>Yanlış cevap</h2><strong id="total-wrong">0</strong></article>
         <article class="card lesson"><h2>Başarı oranı</h2><strong id="accuracy">—</strong></article>
       </div>
       <a class="primary" href="#pratik">Alıştırmaya dön <span aria-hidden="true">→</span></a>

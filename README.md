@@ -2,7 +2,7 @@
 
 Ortaokul öğrencileri için tam sayılarda çarpma alıştırmaları. Her tur 10 sorudan oluşur. Üç zorluk seviyesi, işaret kuralları, ipuçları ve cihazda saklanan ilerleme bilgileri bulunur.
 
-1’e 1 modunda iki oyuncu aynı cihazda sırayla 60 saniye oynar. Her doğru cevap 1 puan kazandırır. Yanıt verildiğinde sıradaki soru otomatik açılır.
+1’e 1 modunda iki oyuncu aynı cihazda sırayla 60 saniye oynar. Alıştırmada ve 1’e 1 modunda ilk doğru cevap 10 puan kazandırır. Art arda her doğru cevap bir öncekinden 5 puan fazla getirir. Yanlış cevap seriyi sıfırlar. Yanıt verildiğinde sıradaki soru otomatik açılır.
 
 ## GitHub Pages ile yayınlama
 

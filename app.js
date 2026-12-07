@@ -16,7 +16,7 @@ let stats = readStats();
 let level = 'kolay';
 let questions = [];
 let index = 0;
-let correctCount = 0;
+let practiceScore = newScore();
 let answered = false;
 let advanceTimer;
 let sound;
@@ -37,12 +37,52 @@ function readStats() {
 function renderStats() {
   get('total-answers').textContent = stats.total.toLocaleString('tr');
   get('total-correct').textContent = stats.correct.toLocaleString('tr');
+  get('total-wrong').textContent = (stats.total - stats.correct).toLocaleString('tr');
   get('accuracy').textContent = stats.total
     ? (stats.correct / stats.total).toLocaleString('tr', { style: 'percent' })
     : '—';
   get('storage-note').textContent = storageAvailable
     ? 'Sonuçların bu tarayıcıda saklanır.'
     : 'Bu tarayıcı sonuçları yalnızca bu oturumda gösteriyor.';
+}
+
+function newScore() {
+  return { points: 0, correct: 0, wrong: 0, streak: 0, bestStreak: 0 };
+}
+
+function scoreAnswer(score, isCorrect) {
+  if (!isCorrect) {
+    score.wrong++;
+    score.streak = 0;
+    return 0;
+  }
+  score.correct++;
+  score.streak++;
+  score.bestStreak = Math.max(score.bestStreak, score.streak);
+  const gained = 10 + 5 * (score.streak - 1);
+  score.points += gained;
+  return gained;
+}
+
+function renderScore(id, score, gained = 0) {
+  const panel = get(id);
+  for (const stat of panel.querySelectorAll('[data-stat]')) {
+    stat.textContent = score[stat.dataset.stat];
+  }
+  const effect = panel.querySelector('.combo-effect');
+  effect.replaceChildren();
+  if (gained <= 10) return;
+  const burst = document.createElement('span');
+  burst.className = 'combo-burst';
+  burst.textContent = '✦  ' + score.streak + '’li seri  ·  +' + gained + ' puan';
+  effect.append(burst);
+  burst.addEventListener('animationend', () => burst.remove(), { once: true });
+}
+
+function answerFeedback(isCorrect, product, gained, streak) {
+  if (!isCorrect) return 'Doğru cevap ' + numberText(product) + '.';
+  if (streak > 1) return streak + '’li seri! +' + gained + ' puan.';
+  return 'Doğru! +' + gained + ' puan.';
 }
 
 function randomInt(min, max) {
@@ -96,13 +136,13 @@ function startRound() {
   clearTimeout(advanceTimer);
   questions = createQuestions(level);
   index = 0;
-  correctCount = 0;
+  practiceScore = newScore();
   for (const button of levelButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.level === level));
   }
   get('result-panel').hidden = true;
   get('question-panel').hidden = false;
-  get('round-correct').textContent = '0';
+  renderScore('practice-score', practiceScore);
   renderQuestion();
 }
 
@@ -137,24 +177,28 @@ function renderChoices(equationId, answersId, { left, right }, onAnswer) {
   }));
 }
 
-function playTransition(isCorrect) {
+function playTransition(isCorrect, streak) {
   try {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return;
     sound ??= new Audio();
     const context = sound;
     context.resume().then(() => {
-      const now = context.currentTime;
-      const tone = context.createOscillator();
-      const volume = context.createGain();
-      tone.frequency.setValueAtTime(isCorrect ? 470 : 300, now);
-      tone.frequency.exponentialRampToValueAtTime(isCorrect ? 710 : 215, now + .12);
-      volume.gain.setValueAtTime(.0001, now);
-      volume.gain.exponentialRampToValueAtTime(.09, now + .016);
-      volume.gain.exponentialRampToValueAtTime(.0001, now + .15);
-      tone.connect(volume).connect(context.destination);
-      tone.start(now);
-      tone.stop(now + .16);
+      const combo = streak > 1;
+      const notes = combo ? [523, 659, streak >= 4 ? 1047 : 784] : [isCorrect ? 470 : 300];
+      for (const [index, frequency] of notes.entries()) {
+        const now = context.currentTime + index * .07;
+        const tone = context.createOscillator();
+        const volume = context.createGain();
+        tone.frequency.setValueAtTime(frequency, now);
+        if (!combo) tone.frequency.exponentialRampToValueAtTime(isCorrect ? 710 : 215, now + .12);
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.exponentialRampToValueAtTime(.09, now + .016);
+        volume.gain.exponentialRampToValueAtTime(.0001, now + .15);
+        tone.connect(volume).connect(context.destination);
+        tone.start(now);
+        tone.stop(now + .16);
+      }
     }).catch(() => {});
   } catch {
     // Sound availability does not affect play.
@@ -173,10 +217,10 @@ function checkAnswer(button, value) {
   const { left, right } = questions[index];
   const product = left * right;
   const isCorrect = value === product;
+  const gained = scoreAnswer(practiceScore, isCorrect);
   stats.total++;
   if (isCorrect) {
     stats.correct++;
-    correctCount++;
   } else {
     button.dataset.status = 'wrong';
   }
@@ -190,12 +234,12 @@ function checkAnswer(button, value) {
     answer.setAttribute('aria-disabled', 'true');
     if (Number(answer.dataset.value) === product) answer.dataset.status = 'correct';
   }
-  get('round-correct').textContent = correctCount;
+  renderScore('practice-score', practiceScore, gained);
   get('round-progress').value = index + 1;
   const feedback = get('feedback');
   feedback.dataset.state = isCorrect ? 'correct' : 'wrong';
-  feedback.textContent = (isCorrect ? 'Doğru! ' : 'Doğru cevap ' + numberText(product) + '. ') + ruleFor(left, right);
-  playTransition(isCorrect);
+  feedback.textContent = answerFeedback(isCorrect, product, gained, practiceScore.streak) + ' ' + ruleFor(left, right);
+  playTransition(isCorrect, practiceScore.streak);
   advanceTimer = setTimeout(advancePractice, isCorrect ? 480 : 1250);
   renderStats();
 }
@@ -221,7 +265,7 @@ function advancePractice() {
   }
   get('question-panel').hidden = true;
   get('result-panel').hidden = false;
-  get('result-text').textContent = roundSize + ' sorudan ' + correctCount + ' tanesini doğru cevapladın.';
+  get('result-text').textContent = 'En iyi serin ' + practiceScore.bestStreak + ' doğru cevap.';
   if (isVisible) get('result-title').focus();
 }
 
@@ -240,7 +284,7 @@ for (const button of levelButtons) {
 }
 
 const duelRoundMs = 60_000;
-let duelScores = [0, 0];
+let duelScores = [newScore(), newScore()];
 let duelPlayer = 0;
 let duelPhase = 'ready';
 let duelDeadline = 0;
@@ -248,8 +292,11 @@ let duelTimer;
 let duelQuestions = [];
 
 function updateDuelScores() {
-  get('score-one').textContent = duelScores[0];
-  get('score-two').textContent = duelScores[1];
+  for (const [index, score] of duelScores.entries()) {
+    const id = 'duel-score-' + (index + 1);
+    renderScore(id, score);
+    get(id).toggleAttribute('data-active', duelPhase === 'playing' && duelPlayer === index);
+  }
 }
 
 function showDuelMessage(message, buttonLabel, focus = true) {
@@ -265,11 +312,13 @@ function finishDuelTurn() {
   if (duelPlayer === 0) {
     duelPhase = 'ready';
     duelPlayer = 1;
+    updateDuelScores();
     showDuelMessage('Sıra 2. oyuncuda!', '2. oyuncuyu başlat');
     return;
   }
   duelPhase = 'finished';
-  const [first, second] = duelScores;
+  updateDuelScores();
+  const [first, second] = duelScores.map(score => score.points);
   const result = first === second ? 'Berabere!' : (first > second ? '1.' : '2.') + ' oyuncu kazandı!';
   showDuelMessage(result, 'Yeniden oyna');
 }
@@ -291,12 +340,15 @@ function renderDuelQuestion() {
     }
     const product = question.left * question.right;
     const isCorrect = value === product;
-    if (isCorrect) duelScores[duelPlayer]++;
-    updateDuelScores();
+    const score = duelScores[duelPlayer];
+    const gained = scoreAnswer(score, isCorrect);
+    renderScore('duel-score-' + (duelPlayer + 1), score, gained);
     const feedback = get('duel-feedback');
     feedback.dataset.state = isCorrect ? 'correct' : 'wrong';
-    feedback.textContent = isCorrect ? 'Doğru! +1 puan' : 'Doğru cevap ' + numberText(product) + '.';
-    playTransition(isCorrect);
+    feedback.textContent = isCorrect
+      ? answerFeedback(true, product, gained, score.streak)
+      : 'Önceki sorunun cevabı ' + numberText(product) + '.';
+    playTransition(isCorrect, score.streak);
     renderDuelQuestion();
   });
   get('duel-equation').focus({ preventScroll: true });
@@ -304,11 +356,11 @@ function renderDuelQuestion() {
 
 get('duel-start').addEventListener('click', () => {
   if (duelPhase === 'finished') {
-    duelScores = [0, 0];
+    duelScores = [newScore(), newScore()];
     duelPlayer = 0;
-    updateDuelScores();
   }
   duelPhase = 'playing';
+  updateDuelScores();
   duelDeadline = Date.now() + duelRoundMs;
   duelQuestions = [];
   get('duel-intermission').hidden = true;
@@ -327,7 +379,7 @@ function showView(focus) {
   if (viewId !== 'duello' && duelPhase === 'playing') {
     clearInterval(duelTimer);
     duelPhase = 'ready';
-    duelScores[duelPlayer] = 0;
+    duelScores[duelPlayer] = newScore();
     updateDuelScores();
     const player = (duelPlayer + 1) + '. oyuncu';
     showDuelMessage(player + ' hazır mı?', player + 'yu başlat', false);
