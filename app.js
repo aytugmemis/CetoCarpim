@@ -1,6 +1,9 @@
 'use strict';
 
 const roundSize = 10;
+const maxStrengthLevel = 100;
+const masterUnlockCorrect = maxStrengthLevel * (maxStrengthLevel - 1);
+const timedRoundMs = 60_000;
 const ranges = { kolay: 5, orta: 10, zor: 20 };
 const signPatterns = [
   [1, 1], [1, -1], [-1, 1], [-1, -1],
@@ -52,10 +55,12 @@ function renderStats() {
 
 function renderStrength(announce = false) {
   // Advancing from level n requires 2n additional correct answers.
-  const level = Math.floor((1 + Math.sqrt(1 + 4 * stats.correct)) / 2);
+  const level = Math.min(maxStrengthLevel, Math.floor((1 + Math.sqrt(1 + 4 * stats.correct)) / 2));
   const progress = stats.correct - level * (level - 1);
   const goal = 2 * level;
-  const growth = 1 - Math.exp(-(level - 1 + progress / goal) / 5);
+  const unlocked = level === maxStrengthLevel;
+  const phase = unlocked ? maxStrengthLevel - 1 : level - 1 + progress / goal;
+  const growth = .34 * (1 - Math.exp(-phase / 7)) + .66 * phase / (maxStrengthLevel - 1);
   const panel = get('strength');
   panel.style.setProperty('--arm-growth', growth);
   const isMuscular = level >= 3;
@@ -63,10 +68,18 @@ function renderStrength(announce = false) {
   get('arm-strong').hidden = !isMuscular;
   get('strength-level').textContent = 'Seviye ' + level;
   get('strength-progress').max = goal;
-  get('strength-progress').value = progress;
+  get('strength-progress').value = unlocked ? goal : progress;
+  get('strength-detail').hidden = unlocked;
   get('strength-detail').textContent = progress + ' / ' + goal + ' doğru · Sonraki seviye';
+  get('strength-unlock').hidden = !unlocked;
+  get('master-badge').hidden = unlocked;
+  get('master-lock').hidden = unlocked;
+  get('master-game').hidden = !unlocked;
+  get('master-fullscreen').hidden = !unlocked;
+  const remaining = Math.max(0, masterUnlockCorrect - stats.correct);
+  get('master-requirement').textContent = '100. seviyeye ulaşmak için ' + remaining.toLocaleString('tr') + ' doğru cevap kaldı.';
   if (announce && level > strengthLevel) {
-    get('strength-announcement').textContent = 'Kol kuvveti seviye ' + level + ' oldu!';
+    get('strength-announcement').textContent = unlocked ? '100. seviye! Usta Turu açıldı.' : 'Kol kuvveti seviye ' + level + ' oldu!';
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       panel.animate(
         [{ boxShadow: '0 0 0 #d695ff00' }, { boxShadow: '0 0 26px #d695ffa0' }, { boxShadow: '0 0 0 #d695ff00' }],
@@ -360,13 +373,61 @@ for (const button of levelButtons) {
   });
 }
 
-const duelRoundMs = 60_000;
+let timedTurn = null;
+
+function stopTimedTurn() {
+  clearInterval(timedTurn.timer);
+  timedTurn = null;
+}
+
+function updateTimedTurn(turn) {
+  if (timedTurn !== turn) return false;
+  const remaining = Math.max(0, turn.deadline - Date.now());
+  const label = Math.ceil(remaining / 1000) + ' sn';
+  const timer = get(turn.prefix + '-time');
+  if (timer.textContent !== label) timer.textContent = label;
+  if (remaining > 0) return true;
+  stopTimedTurn();
+  turn.onFinish();
+  return false;
+}
+
+function renderTimedQuestion(turn) {
+  const { prefix, difficulty, score, scoreId } = turn;
+  if (turn.questions.length === 0) turn.questions = createQuestions(difficulty);
+  const question = turn.questions.shift();
+  renderChoices(prefix + '-equation', prefix + '-answers', question, (button, value) => {
+    if (timedTurn !== turn || !button.isConnected || !updateTimedTurn(turn)) return;
+    const product = question.left * question.right;
+    const isCorrect = value === product;
+    const gained = scoreAnswer(score, isCorrect);
+    renderScore(scoreId, score, gained);
+    const feedback = get(prefix + '-feedback');
+    feedback.dataset.state = isCorrect ? 'correct' : 'wrong';
+    feedback.textContent = isCorrect
+      ? answerFeedback(true, product, gained, score.streak)
+      : 'Önceki sorunun cevabı ' + numberText(product) + '.';
+    playTransition(isCorrect, score.streak);
+    renderTimedQuestion(turn);
+  });
+  get(prefix + '-equation').focus({ preventScroll: true });
+}
+
+function startTimedTurn(config) {
+  if (timedTurn) return;
+  const turn = { ...config, questions: [], deadline: Date.now() + timedRoundMs };
+  timedTurn = turn;
+  const feedback = get(turn.prefix + '-feedback');
+  feedback.textContent = '';
+  delete feedback.dataset.state;
+  updateTimedTurn(turn);
+  turn.timer = setInterval(() => updateTimedTurn(turn), 100);
+  renderTimedQuestion(turn);
+}
+
 let duelScores = [newScore(), newScore()];
 let duelPlayer = 0;
 let duelPhase = 'ready';
-let duelDeadline = 0;
-let duelTimer;
-let duelQuestions = [];
 
 function updateDuelScores() {
   for (const [index, score] of duelScores.entries()) {
@@ -385,7 +446,6 @@ function showDuelMessage(message, buttonLabel, focus = true) {
 }
 
 function finishDuelTurn() {
-  clearInterval(duelTimer);
   if (duelPlayer === 0) {
     duelPhase = 'ready';
     duelPlayer = 1;
@@ -400,67 +460,62 @@ function finishDuelTurn() {
   showDuelMessage(result, 'Yeniden oyna');
 }
 
-function updateDuelTime() {
-  const remaining = duelDeadline - Date.now();
-  get('duel-time').textContent = Math.max(0, Math.ceil(remaining / 1000)) + ' sn';
-  if (remaining <= 0) finishDuelTurn();
-}
-
-function renderDuelQuestion() {
-  if (duelQuestions.length === 0) duelQuestions = createQuestions('orta');
-  const question = duelQuestions.shift();
-  renderChoices('duel-equation', 'duel-answers', question, (button, value) => {
-    if (duelPhase !== 'playing' || !button.isConnected) return;
-    if (Date.now() >= duelDeadline) {
-      finishDuelTurn();
-      return;
-    }
-    const product = question.left * question.right;
-    const isCorrect = value === product;
-    const score = duelScores[duelPlayer];
-    const gained = scoreAnswer(score, isCorrect);
-    renderScore('duel-score-' + (duelPlayer + 1), score, gained);
-    const feedback = get('duel-feedback');
-    feedback.dataset.state = isCorrect ? 'correct' : 'wrong';
-    feedback.textContent = isCorrect
-      ? answerFeedback(true, product, gained, score.streak)
-      : 'Önceki sorunun cevabı ' + numberText(product) + '.';
-    playTransition(isCorrect, score.streak);
-    renderDuelQuestion();
-  });
-  get('duel-equation').focus({ preventScroll: true });
-}
-
 get('duel-start').addEventListener('click', () => {
+  if (timedTurn) return;
   if (duelPhase === 'finished') {
     duelScores = [newScore(), newScore()];
     duelPlayer = 0;
   }
   duelPhase = 'playing';
   updateDuelScores();
-  duelDeadline = Date.now() + duelRoundMs;
-  duelQuestions = [];
   get('duel-intermission').hidden = true;
   get('duel-play').hidden = false;
   get('duel-player').textContent = (duelPlayer + 1) + '. OYUNCU';
-  get('duel-feedback').textContent = '';
-  delete get('duel-feedback').dataset.state;
-  updateDuelTime();
-  duelTimer = setInterval(updateDuelTime, 100);
-  renderDuelQuestion();
+  startTimedTurn({
+    prefix: 'duel', difficulty: 'orta', score: duelScores[duelPlayer],
+    scoreId: 'duel-score-' + (duelPlayer + 1), onFinish: finishDuelTurn
+  });
+});
+
+function showMasterMessage(status, buttonLabel) {
+  get('master-play').hidden = true;
+  get('master-ready').hidden = false;
+  get('master-status').textContent = status;
+  get('master-start').textContent = buttonLabel;
+}
+
+get('master-start').addEventListener('click', () => {
+  if (strengthLevel < maxStrengthLevel || timedTurn) return;
+  const score = newScore();
+  renderScore('master-score', score);
+  get('master-score').hidden = false;
+  get('master-ready').hidden = true;
+  get('master-play').hidden = false;
+  startTimedTurn({
+    prefix: 'master', difficulty: 'zor', score, scoreId: 'master-score',
+    onFinish() {
+      showMasterMessage('Süre doldu!', 'Yeniden oyna');
+      get('master-status').focus();
+    }
+  });
 });
 
 function showView(focus) {
   const hash = location.hash.slice(1);
-  const viewId = ['pratik', 'duello', 'kurallar', 'ilerleme'].includes(hash) ? hash : 'baslangic';
+  const viewId = ['pratik', 'duello', 'usta', 'kurallar', 'ilerleme'].includes(hash) ? hash : 'baslangic';
   if (fullscreenView && fullscreenView !== viewId) exitGameFullscreen();
   if (viewId !== 'duello' && duelPhase === 'playing') {
-    clearInterval(duelTimer);
+    stopTimedTurn();
     duelPhase = 'ready';
     duelScores[duelPlayer] = newScore();
     updateDuelScores();
     const player = (duelPlayer + 1) + '. oyuncu';
     showDuelMessage(player + ' hazır mı?', player + 'yu başlat', false);
+  }
+  if (viewId !== 'usta' && timedTurn?.prefix === 'master') {
+    stopTimedTurn();
+    get('master-score').hidden = true;
+    showMasterMessage('Hazır mısın?', 'Usta turunu başlat');
   }
   for (const section of document.querySelectorAll('.view')) section.hidden = section.id !== viewId;
   for (const link of navLinks) {

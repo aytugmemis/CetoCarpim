@@ -262,21 +262,33 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
   to { opacity: 1; }
 }
 .strength-metrics h3 { color: #f1d8ff; font-size: 14px; }
-#strength-level { margin: 0; color: #ffdbac; font-size: 18px; font-weight: 800; }
+.strength-level { margin: 0; color: #ffdbac; font-size: 18px; font-weight: 800; }
+.strength-level small { color: var(--muted); font-size: 12px; }
 #strength-progress { display: block; width: min(100%, 260px); margin: 5px 0; }
 #strength-detail { margin: 0; color: var(--muted); font-size: 11px; }
+#strength-unlock { color: var(--accent); font-size: 12px; font-weight: 800; }
+#strength-unlock:hover { text-decoration: underline; }
+.master-link #master-badge {
+  padding: 3px 7px; border-radius: 20px; background: #483458; color: #f5d9ff; font-size: 10px;
+}
+.master-lock { min-height: 0; }
+.master-lock p { color: var(--muted); }
+#master-score { margin-bottom: 16px; }
+#master-start { margin-top: 16px; }
+#master-time { font-size: 17px; font-variant-numeric: tabular-nums; }
+#master-feedback { min-height: 41px; }
 @media (prefers-reduced-motion: reduce) {
   .strength-art img { transition: none; }
   #arm-strong:not([hidden]) { animation: none; }
 }
 
-.game-fullscreen :is(.sidebar, .topbar, footer, #pratik > .hero, .practice-aside, #duello > .eyebrow, #duello > p) { display: none; }
+.game-fullscreen :is(.sidebar, .topbar, footer, #pratik > .hero, .practice-aside, #duello > .eyebrow, #duello > p, #usta > .eyebrow, #usta > p) { display: none; }
 .game-fullscreen main {
   width: min(100%, 880px); margin: 0 auto;
   padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
 }
 .game-fullscreen #pratik .practice-layout { display: block; }
-.game-fullscreen #duello { padding: 0; }
+.game-fullscreen :is(#duello, #usta) { padding: 0; }
 .game-fullscreen .duel-card { max-width: none; margin-top: 12px; }
 .game-fullscreen :is(.section-bar, .duel-heading) { position: sticky; top: 0; z-index: 3; margin: 0 0 10px; padding: 6px 0; background: var(--bg); }
 .game-fullscreen .duel-heading h1 { font-size: clamp(26px, 5vw, 42px); }

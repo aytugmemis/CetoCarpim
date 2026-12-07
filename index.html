@@ -11,8 +11,8 @@
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script src="./app.js?v=5" defer></script>
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script src="./app.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -42,6 +42,7 @@
           <div class="welcome-actions">
             <a class="primary" href="#pratik">Alıştırmaya başla <span aria-hidden="true">→</span></a>
             <a class="primary secondary-button" href="#duello">1’e 1 oyna</a>
+            <a class="primary secondary-button master-link" href="#usta">Usta Turu <span id="master-badge">Kilitli</span></a>
           </div>
         </div>
       </div>
@@ -77,9 +78,10 @@
             </div>
             <div class="strength-metrics">
               <h3 id="strength-title">Kol kuvveti</h3>
-              <p id="strength-level">Seviye 1</p>
+              <p class="strength-level"><span id="strength-level">Seviye 1</span> <small>/ 100</small></p>
               <progress id="strength-progress" value="0" max="2" aria-label="Sonraki kuvvet seviyesine ilerleme"></progress>
               <p id="strength-detail"></p>
+              <a id="strength-unlock" href="#usta" hidden>Usta Turu açıldı <span aria-hidden="true">→</span></a>
               <p id="strength-announcement" class="visually-hidden" role="status"></p>
             </div>
           </section>
@@ -174,6 +176,47 @@
           <div id="duel-equation" class="equation" tabindex="-1"></div>
           <div id="duel-answers" class="answers" role="group" aria-label="Cevap seçenekleri"></div>
           <div id="duel-feedback" class="feedback" role="status" aria-atomic="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="usta" class="view secondary" hidden>
+      <p class="eyebrow">60 SANİYE · TEK OYUNCU</p>
+      <div class="duel-heading">
+        <h1 tabindex="-1">Usta Turu<span>.</span></h1>
+        <button id="master-fullscreen" type="button" class="fullscreen-button" data-fullscreen="usta" hidden>Tam ekran</button>
+      </div>
+      <p>Zor çarpma sorularını 60 saniyede cevapla ve seri bonuslarıyla puanını yükselt.</p>
+      <div id="master-lock" class="card quiz duel-card master-lock">
+        <div class="result">
+          <h2>Kilitli</h2>
+          <p id="master-requirement">Kol kuvvetini 100. seviyeye çıkar.</p>
+          <a class="primary" href="#pratik">Alıştırmaya dön <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div id="master-game" class="card quiz duel-card" hidden>
+        <div id="master-score" class="score-panel" aria-label="Usta Turu skoru" hidden>
+          <dl class="score-metrics">
+            <div><dt>Puan</dt><dd data-stat="points">0</dd></div>
+            <div><dt>Doğru</dt><dd data-stat="correct">0</dd></div>
+            <div><dt>Yanlış</dt><dd data-stat="wrong">0</dd></div>
+            <div><dt>Seri</dt><dd data-stat="streak">0</dd></div>
+          </dl>
+          <div class="combo-effect" aria-hidden="true"></div>
+        </div>
+        <div id="master-ready" class="result">
+          <h2 id="master-status" tabindex="-1">Hazır mısın?</h2>
+          <button type="button" id="master-start" class="primary">Usta turunu başlat</button>
+        </div>
+        <div id="master-play" hidden>
+          <div class="quiz-top">
+            <span class="quiz-label">ZOR SEVİYE</span>
+            <strong id="master-time" role="timer" aria-label="Kalan süre">60 sn</strong>
+          </div>
+          <p class="question-caption">İşlemin sonucu kaçtır?</p>
+          <div id="master-equation" class="equation" tabindex="-1"></div>
+          <div id="master-answers" class="answers" role="group" aria-label="Cevap seçenekleri"></div>
+          <div id="master-feedback" class="feedback" role="status" aria-atomic="true"></div>
         </div>
       </div>
     </section>

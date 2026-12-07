@@ -1,9 +1,9 @@
 'use strict';
 
 const cachePrefix = 'carpim-atolyesi-';
-const cacheName = cachePrefix + 'v5';
+const cacheName = cachePrefix + 'v6';
 const appFiles = [
-  './', './index.html', './style.css?v=5', './app.js?v=5', './manifest.webmanifest',
+  './', './index.html', './style.css?v=6', './app.js?v=6', './manifest.webmanifest',
   './carpim-atolyesi-hero.webp', './carpim-atolyesi-ince-kol.webp', './carpim-atolyesi-kuvvet-kolu.webp',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
