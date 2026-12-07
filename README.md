@@ -1,0 +1,22 @@
+# Çarpım Atölyesi
+
+Ortaokul öğrencileri için tam sayılarda çarpma alıştırmaları. Her tur 10 sorudan oluşur. Üç zorluk seviyesi, işaret kuralları, ipuçları ve cihazda saklanan ilerleme bilgileri bulunur.
+
+## GitHub Pages ile yayınlama
+
+1. GitHub’da herkese açık bir depo oluştur. Bu klasörün içeriğini, `index.html` ana dizinde olacak şekilde `main` dalına yükle.
+2. Depoda **Settings → Pages** bölümünü aç.
+3. **Source** için **Deploy from a branch** seç. Dalı **main**, klasörü **/ (root)** olarak ayarla ve **Save** düğmesine bas.
+4. Yayın tamamlandığında aynı ekranda gösterilen HTTPS bağlantısını aç.
+
+## Safari ile ana ekrana ekleme
+
+1. GitHub Pages bağlantısını iPhone veya iPad’de Safari ile aç.
+2. **Paylaş → Ana Ekrana Ekle** seçeneğine dokun.
+3. Görünüyorsa **Web Uygulaması Olarak Aç** seçeneğini etkinleştir, ardından **Ekle**’ye dokun.
+
+Uygulamayı ana ekran simgesinden aç. Dosyalar ilk açılışta önbelleğe alındığında çevrimdışı da alıştırma yapabilirsin. Safari’de ve ana ekran uygulamasında ilerleme ayrı saklanabilir.
+
+## Yerelde çalıştırma
+
+Bu klasörde `python3 -m http.server 3000` komutunu çalıştır ve tarayıcıda `http://localhost:3000` adresini aç.

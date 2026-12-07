@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Çarpım Atölyesi",
+  "short_name": "Çarpım",
+  "lang": "tr",
+  "description": "Ortaokul için tam sayılarda çarpma alıştırmaları",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#faf9f5",
+  "background_color": "#faf9f5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

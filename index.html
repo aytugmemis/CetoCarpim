@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Çarpım Atölyesi">
+  <meta name="description" content="Tam sayılarda çarpmanın işaret kurallarını öğren ve alıştırmalarla pekiştir.">
+  <title>Çarpım Atölyesi — Tam sayılarda çarpma</title>
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <aside class="sidebar">
+    <a class="brand" href="#pratik"><span class="brand-icon" aria-hidden="true">×</span><span>Çarpım<br>Atölyesi</span></a>
+    <div class="nav-label">ATÖLYE</div>
+    <nav aria-label="Ana menü">
+      <a href="#pratik" data-view="pratik" aria-current="page"><span class="nav-icon" aria-hidden="true">✦</span> Alıştırma</a>
+      <a href="#kurallar" data-view="kurallar"><span class="nav-icon" aria-hidden="true">▤</span> İşaret kuralları</a>
+      <a href="#ilerleme" data-view="ilerleme"><span class="nav-icon" aria-hidden="true">▥</span> İlerlemem</a>
+    </nav>
+    <button type="button" id="install" class="install"><span aria-hidden="true">↑</span> Ana ekrana ekle</button>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <div class="breadcrumb">Matematik <span aria-hidden="true">/</span> <strong>Tam sayılar</strong></div>
+      <div class="level-tag"><span aria-hidden="true"></span> Ortaokul</div>
+    </header>
+
+    <section id="pratik" class="view" aria-label="Alıştırma">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✳</span> SAYILAR VE İŞLEMLER</p>
+          <h1>Tam sayılarda<br>çarpma<span>.</span></h1>
+          <p>İşareti belirle, sayıları çarp.<br>Öğrendiklerini 10 soruyla pekiştir.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark one">✦</span><span class="spark two">✧</span>
+          <span class="tile minus">−</span><span class="tile times">×</span><span class="tile plus">+</span>
+          <span class="art-dots">· · ·</span>
+        </div>
+      </div>
+
+      <div class="section-bar">
+        <h2>Alıştırma</h2>
+        <div class="levels" role="group" aria-label="Zorluk seviyesi">
+          <button type="button" data-level="kolay" aria-pressed="true">Kolay</button>
+          <button type="button" data-level="orta" aria-pressed="false">Orta</button>
+          <button type="button" data-level="zor" aria-pressed="false">Zor</button>
+        </div>
+      </div>
+
+      <div class="practice-layout">
+        <article class="card quiz">
+          <div id="question-panel">
+            <div class="quiz-top">
+              <span id="question-count" class="quiz-label">SORU 1 / 10</span>
+              <progress id="round-progress" value="0" max="10" aria-label="Bu turda cevaplanan soru"></progress>
+            </div>
+            <p class="question-caption">İşlemin sonucu kaçtır?</p>
+            <div id="equation" class="equation" tabindex="-1"></div>
+            <div id="answers" class="answers" role="group" aria-label="Cevap seçenekleri"></div>
+            <div class="quiz-footer">
+              <button type="button" id="hint" class="text-button" aria-expanded="false" aria-controls="hint-text"><span aria-hidden="true">◇</span> <span id="hint-label">İpucu göster</span></button>
+              <button type="button" id="next" class="primary" hidden>Sonraki soru <span aria-hidden="true">→</span></button>
+            </div>
+            <p id="hint-text" class="hint-text" hidden></p>
+            <div id="feedback" class="feedback" role="status" aria-atomic="true"></div>
+          </div>
+          <div id="result-panel" class="result" hidden>
+            <span class="result-icon" aria-hidden="true">✦</span>
+            <h2 id="result-title" tabindex="-1">Tur tamamlandı!</h2>
+            <p id="result-text"></p>
+            <button type="button" id="restart" class="primary">Yeni tura başla <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <aside class="practice-aside" aria-label="İşaret özeti ve tur bilgileri">
+          <section class="card rule-card">
+            <div class="mini-icon" aria-hidden="true">±</div>
+            <h3>İşaret özeti</h3>
+            <div class="rule-line"><span>Aynı işaret</span><strong class="positive">+ Pozitif</strong></div>
+            <div class="rule-line"><span>Farklı işaret</span><strong class="negative">− Negatif</strong></div>
+            <div class="rule-line"><span>Sıfırla çarpma</span><strong class="neutral">0 Sıfır</strong></div>
+            <a href="#kurallar">Kuralları incele <span aria-hidden="true">→</span></a>
+          </section>
+          <section class="card session-card">
+            <span class="session-icon" aria-hidden="true">✓</span>
+            <div><h3>Bu turda doğru</h3><p><strong id="round-correct">0</strong> / 10</p></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="kurallar" class="view secondary" hidden>
+      <p class="eyebrow">SAYILAR VE İŞLEMLER</p>
+      <h1 tabindex="-1">İşaret kuralları<span>.</span></h1>
+      <p>Önce sonucun işaretini belirle. Sonra sayıların mutlak değerlerini çarp.</p>
+      <div class="lesson-grid">
+        <article class="card lesson"><span class="rule-symbol positive">+</span><h2>Aynı işaretler</h2><p>İki pozitif ya da iki negatif sayının çarpımı pozitiftir.</p><p class="example">4 × 3 = 12<br>(−4) × (−3) = 12</p></article>
+        <article class="card lesson"><span class="rule-symbol negative">−</span><h2>Farklı işaretler</h2><p>Bir pozitif ve bir negatif sayının çarpımı negatiftir.</p><p class="example">(−4) × 3 = −12<br>4 × (−3) = −12</p></article>
+        <article class="card lesson"><span class="rule-symbol neutral">0</span><h2>Sıfırla çarpma</h2><p>Çarpanlardan en az biri sıfırsa sonuç sıfırdır.</p><p class="example">0 × (−4) = 0<br>3 × 0 = 0</p></article>
+      </div>
+      <a class="primary" href="#pratik">Alıştırmaya dön <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section id="ilerleme" class="view secondary" hidden>
+      <p class="eyebrow">ALIŞTIRMA GEÇMİŞİ</p>
+      <h1 tabindex="-1">İlerlemem<span>.</span></h1>
+      <p id="storage-note">Sonuçların bu tarayıcıda saklanır.</p>
+      <div class="lesson-grid stats">
+        <article class="card lesson"><h2>Cevaplanan soru</h2><strong id="total-answers">0</strong></article>
+        <article class="card lesson"><h2>Doğru cevap</h2><strong id="total-correct">0</strong></article>
+        <article class="card lesson"><h2>Başarı oranı</h2><strong id="accuracy">—</strong></article>
+      </div>
+      <a class="primary" href="#pratik">Alıştırmaya dön <span aria-hidden="true">→</span></a>
+    </section>
+    <footer>Çarpım Atölyesi <span aria-hidden="true">·</span> Tam sayılarda çarpma</footer>
+  </main>
+
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <form method="dialog"><button type="submit" class="close" aria-label="Kapat">×</button></form>
+    <span class="brand-icon" aria-hidden="true">×</span>
+    <h2 id="install-title">Ana ekrana ekle</h2>
+    <ol><li>Uygulamanın bağlantısını iPhone veya iPad’de Safari ile aç.</li><li><strong>Paylaş</strong> düğmesine dokun ve <strong>Ana Ekrana Ekle</strong>’yi seç.</li><li>Görünüyorsa <strong>Web Uygulaması Olarak Aç</strong> seçeneğini etkinleştir ve <strong>Ekle</strong>’ye dokun.</li></ol>
+  </dialog>
+</body>
+</html>
