@@ -1,9 +1,9 @@
 'use strict';
 
 const cachePrefix = 'carpim-atolyesi-';
-const cacheName = cachePrefix + 'v9';
+const cacheName = cachePrefix + 'v10';
 const appFiles = [
-  './', './index.html', './style.css?v=9', './app.js?v=9', './manifest.webmanifest?v=8',
+  './', './index.html', './style.css?v=10', './app.js?v=10', './manifest.webmanifest?v=8',
   './carpim-atolyesi-kedi.webp', './carpim-atolyesi-ince-pati.webp', './carpim-atolyesi-kasli-pati.webp',
   './carpim-atolyesi-pati-formlari.webp',
   './icons/kedi-192.png', './icons/kedi-512.png', './icons/kedi-maskable-512.png', './icons/kedi-apple.png'

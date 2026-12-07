@@ -255,6 +255,9 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
 #strength-title .paw { transform: scale(.78); transform-origin: left center; }
 .strength-level { margin: 0; color: #805016; font-size: 18px; font-weight: 800; }
 .strength-level small { color: var(--muted); font-size: 12px; }
+.strength-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.xp-total { padding: 3px 7px; border: 1px solid #ddbf86; border-radius: 12px; background: #fff0cf; color: #674214; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.scoring .xp-rates { color: var(--accent); font-weight: 800; margin-bottom: 4px; }
 #strength-form-name { margin: 2px 0 0; color: #463d95; font-size: 11px; font-weight: 700; }
 #strength-progress { display: block; width: min(100%, 260px); margin: 5px 0; }
 #strength-detail { margin: 0; color: var(--muted); font-size: 11px; }

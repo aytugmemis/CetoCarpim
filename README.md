@@ -4,9 +4,9 @@ Ortaokul öğrencileri için tam sayılarda çarpma alıştırmaları. Her tur 1
 
 1’e 1 modunda iki oyuncu aynı cihazda sırayla 60 saniye oynar. Alıştırmada ve 1’e 1 modunda ilk doğru cevap 10 puan kazandırır. Art arda her doğru cevap bir öncekinden 5 puan fazla getirir. Yanlış cevap seriyi sıfırlar. Yanıt verildiğinde sıradaki soru otomatik açılır.
 
-Oyun modlarında **Tam ekran** düğmesi oyun alanını genişletir. Tarayıcı izin veriyorsa sistemin tam ekran modu da açılır. Alıştırmadaki doğru cevaplar pati kuvvetini artırır ve ilerleme cihazda saklanır. İlk seviye artışı 2 doğru cevapla gelir. Sonraki artışlar için sırasıyla 4, 6 ve 8 yeni doğru gerekir.
+Oyun modlarında **Tam ekran** düğmesi oyun alanını genişletir. Tarayıcı izin veriyorsa sistemin tam ekran modu da açılır. Alıştırmadaki doğru cevaplar Kolay’da 10, Orta’da 16, Zor’da 25 XP verir. Bir seride her ardışık doğru cevap, bir öncekinden 3 XP daha fazla kazandırır. Pati seviyen ve XP’n cihazda saklanır.
 
-Pati kuvveti 100. seviyeye kadar gelişir. Toplam 9.900 doğru alıştırma cevabında **Usta Turu** açılır. Bu tek oyunculu modda 60 saniyede zor soruları cevaplayıp seri bonuslarıyla puan toplayabilirsin.
+Pati 20 XP ile 2. seviyeye çıkar. Sonraki seviyeler için sırasıyla 40, 60, 80 XP daha gerekir. Toplam 99.000 XP’de **Usta Turu** açılır. Bu tek oyunculu modda 60 saniyede zor soruları cevaplayıp seri bonuslarıyla puan toplayabilirsin.
 Patinin kas hattı her seviyede değişir. 1, 3, 10, 25, 45, 65, 85 ve 100. seviyelerde farklı pati çizimleri kullanılır.
 
 ## GitHub Pages ile yayınlama

@@ -11,8 +11,8 @@
   <link rel="icon" href="./icons/kedi-192.png">
   <link rel="apple-touch-icon" href="./icons/kedi-apple.png">
   <link rel="manifest" href="./manifest.webmanifest?v=8">
-  <link rel="stylesheet" href="./style.css?v=9">
-  <script src="./app.js?v=9" defer></script>
+  <link rel="stylesheet" href="./style.css?v=10">
+  <script src="./app.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -105,9 +105,12 @@
             </div>
             <div class="strength-metrics">
               <h3 id="strength-title"><span class="paw" aria-hidden="true"></span> Pati kuvveti</h3>
-              <p class="strength-level"><span id="strength-level">Seviye 1</span> <small>/ 100</small></p>
+              <div class="strength-summary">
+                <p class="strength-level"><span id="strength-level">Seviye 1</span> <small>/ 100</small></p>
+                <span id="strength-xp-total" class="xp-total">0 XP</span>
+              </div>
               <p id="strength-form-name">İnce Pati</p>
-              <progress id="strength-progress" value="0" max="2" aria-label="Sonraki kuvvet seviyesine ilerleme"></progress>
+              <progress id="strength-progress" value="0" max="20" aria-label="Sonraki seviyeye XP ilerlemesi"></progress>
               <p id="strength-detail"></p>
               <a id="strength-unlock" href="#usta" hidden>Usta Turu açıldı <span aria-hidden="true">→</span></a>
               <p id="strength-announcement" class="visually-hidden" role="status"></p>
@@ -156,6 +159,9 @@
           <section class="card rule-card scoring">
             <h3><span class="bell" aria-hidden="true"></span> Seri bonusu</h3>
             <p>İlk doğru cevap 10 puan. Art arda her doğru cevap bir öncekinden 5 puan fazla kazandırır. Yanlış cevap seriyi sıfırlar.</p>
+            <h3>Pati XP’si</h3>
+            <p id="xp-rates" class="xp-rates"></p>
+            <p id="xp-streak-rule"></p>
           </section>
         </aside>
       </div>

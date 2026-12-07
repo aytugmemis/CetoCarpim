@@ -2,7 +2,9 @@
 
 const roundSize = 10;
 const maxStrengthLevel = 100;
-const masterUnlockCorrect = maxStrengthLevel * (maxStrengthLevel - 1);
+const xpCurveUnit = 10;
+const masterUnlockXP = xpCurveUnit * maxStrengthLevel * (maxStrengthLevel - 1);
+const streakXP = 3;
 const timedRoundMs = 60_000;
 const armTileSize = 240;
 const armForms = [
@@ -17,6 +19,7 @@ const armForms = [
 ];
 const armAtlas = new Image();
 const ranges = { kolay: 5, orta: 10, zor: 20 };
+const difficultyXP = { kolay: 10, orta: 16, zor: 25 };
 const signPatterns = [
   [1, 1], [1, -1], [-1, 1], [-1, -1],
   [1, 1], [1, -1], [-1, 1], [-1, -1],
@@ -89,12 +92,16 @@ function readStats() {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (Number.isSafeInteger(saved?.total) && Number.isSafeInteger(saved?.correct)
         && saved.correct >= 0 && saved.total >= saved.correct) {
-      return saved;
+      // The legacy curve used correct answers as its unit. Preserve its level and progress.
+      const xp = Number.isSafeInteger(saved.xp) && saved.xp >= 0
+        ? saved.xp
+        : Math.min(saved.correct * xpCurveUnit, Number.MAX_SAFE_INTEGER);
+      return { ...saved, xp };
     }
   } catch {
     storageAvailable = false;
   }
-  return { total: 0, correct: 0 };
+  return { total: 0, correct: 0, xp: 0 };
 }
 
 function renderStats() {
@@ -110,10 +117,10 @@ function renderStats() {
 }
 
 function renderStrength(announce = false) {
-  // Advancing from level n requires 2n additional correct answers.
-  const level = Math.min(maxStrengthLevel, Math.floor((1 + Math.sqrt(1 + 4 * stats.correct)) / 2));
-  const progress = stats.correct - level * (level - 1);
-  const goal = 2 * level;
+  const units = stats.xp / xpCurveUnit;
+  const level = Math.min(maxStrengthLevel, Math.floor((1 + Math.sqrt(1 + 4 * units)) / 2));
+  const progress = stats.xp - xpCurveUnit * level * (level - 1);
+  const goal = 2 * xpCurveUnit * level;
   const unlocked = level === maxStrengthLevel;
   const phase = unlocked ? maxStrengthLevel - 1 : level - 1 + progress / goal;
   const growth = .34 * (1 - Math.exp(-phase / 7)) + .66 * phase / (maxStrengthLevel - 1);
@@ -121,18 +128,19 @@ function renderStrength(announce = false) {
   panel.style.setProperty('--arm-growth', growth);
   if (level !== strengthLevel) renderArm(level);
   get('strength-level').textContent = 'Seviye ' + level;
+  get('strength-xp-total').textContent = stats.xp.toLocaleString('tr') + ' XP';
   get('strength-progress').max = goal;
   get('strength-progress').value = unlocked ? goal : progress;
   get('strength-detail').hidden = unlocked;
-  get('strength-detail').textContent = progress + ' / ' + goal + ' doğru · Sonraki seviye';
+  get('strength-detail').textContent = progress.toLocaleString('tr') + ' / ' + goal.toLocaleString('tr') + ' XP · Sonraki seviye';
   get('strength-unlock').hidden = !unlocked;
   get('master-badge').hidden = unlocked;
   get('master-mode-detail').textContent = unlocked ? 'Tek oyuncu · 60 saniye · Zor' : 'Pati kuvveti 100. seviyede açılır';
   get('master-lock').hidden = unlocked;
   get('master-game').hidden = !unlocked;
   get('master-fullscreen').hidden = !unlocked;
-  const remaining = Math.max(0, masterUnlockCorrect - stats.correct);
-  get('master-requirement').textContent = '100. seviyeye ulaşmak için ' + remaining.toLocaleString('tr') + ' doğru cevap kaldı.';
+  const remaining = Math.max(0, masterUnlockXP - stats.xp);
+  get('master-requirement').textContent = '100. seviyeye ulaşmak için ' + remaining.toLocaleString('tr') + ' XP kaldı.';
   if (announce && level > strengthLevel) {
     get('strength-announcement').textContent = unlocked ? '100. seviye! Usta Turu açıldı.' : 'Pati kuvveti seviye ' + level + ' oldu!';
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -365,9 +373,12 @@ function checkAnswer(button, value) {
   const product = left * right;
   const isCorrect = value === product;
   const gained = scoreAnswer(practiceScore, isCorrect);
+  let earnedXP = 0;
   stats.total++;
   if (isCorrect) {
     stats.correct++;
+    earnedXP = difficultyXP[level] + streakXP * (practiceScore.streak - 1);
+    stats.xp = Math.min(stats.xp + earnedXP, Number.MAX_SAFE_INTEGER);
     renderStrength(true);
   } else {
     button.dataset.status = 'wrong';
@@ -386,7 +397,8 @@ function checkAnswer(button, value) {
   get('round-progress').value = index + 1;
   const feedback = get('feedback');
   feedback.dataset.state = isCorrect ? 'correct' : 'wrong';
-  feedback.textContent = answerFeedback(isCorrect, product, gained, practiceScore.streak) + ' ' + ruleFor(left, right);
+  feedback.textContent = answerFeedback(isCorrect, product, gained, practiceScore.streak)
+    + (earnedXP ? ' +' + earnedXP + ' XP. ' : ' ') + ruleFor(left, right);
   playTransition(isCorrect, practiceScore.streak);
   advanceTimer = setTimeout(advancePractice, isCorrect ? 480 : 1250);
   renderStats();
@@ -592,6 +604,8 @@ document.querySelector('.skip').addEventListener('click', (event) => {
 window.addEventListener('hashchange', () => showView(true));
 armAtlas.addEventListener('load', () => renderArm(strengthLevel));
 armAtlas.src = './carpim-atolyesi-pati-formlari.webp';
+get('xp-rates').textContent = 'Kolay ' + difficultyXP.kolay + ' · Orta ' + difficultyXP.orta + ' · Zor ' + difficultyXP.zor + ' XP';
+get('xp-streak-rule').textContent = 'Seride her ardışık doğru bir öncekinden ' + streakXP + ' XP daha fazla kazandırır.';
 renderStats();
 renderStrength();
 startRound();
