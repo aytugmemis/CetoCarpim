@@ -11,6 +11,7 @@ const storageKey = 'carpim-atolyesi-stats-v1';
 const get = (id) => document.getElementById(id);
 const levelButtons = document.querySelectorAll('[data-level]');
 const navLinks = document.querySelectorAll('[data-view]');
+const fullscreenButtons = document.querySelectorAll('[data-fullscreen]');
 let storageAvailable = true;
 let stats = readStats();
 let level = 'kolay';
@@ -20,6 +21,9 @@ let practiceScore = newScore();
 let answered = false;
 let advanceTimer;
 let sound;
+let strengthLevel;
+let fullscreenView = '';
+let nativeFullscreen = false;
 
 function readStats() {
   try {
@@ -45,6 +49,75 @@ function renderStats() {
     ? 'Sonuçların bu tarayıcıda saklanır.'
     : 'Bu tarayıcı sonuçları yalnızca bu oturumda gösteriyor.';
 }
+
+function renderStrength(announce = false) {
+  // Advancing from level n requires 2n additional correct answers.
+  const level = Math.floor((1 + Math.sqrt(1 + 4 * stats.correct)) / 2);
+  const progress = stats.correct - level * (level - 1);
+  const goal = 2 * level;
+  const growth = 1 - Math.exp(-(level - 1 + progress / goal) / 5);
+  const panel = get('strength');
+  panel.style.setProperty('--arm-growth', growth);
+  get('strength-level').textContent = 'Seviye ' + level;
+  get('strength-progress').max = goal;
+  get('strength-progress').value = progress;
+  get('strength-detail').textContent = progress + ' / ' + goal + ' doğru · Sonraki seviye';
+  if (announce && level > strengthLevel) {
+    get('strength-announcement').textContent = 'Kol kuvveti seviye ' + level + ' oldu!';
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.animate(
+        [{ boxShadow: '0 0 0 #d695ff00' }, { boxShadow: '0 0 26px #d695ffa0' }, { boxShadow: '0 0 0 #d695ff00' }],
+        { duration: 760, easing: 'ease-out' }
+      );
+    }
+  }
+  strengthLevel = level;
+}
+
+function setFullscreenView(view) {
+  fullscreenView = view;
+  document.documentElement.classList.toggle('game-fullscreen', Boolean(view));
+  for (const button of fullscreenButtons) {
+    button.textContent = button.dataset.fullscreen === view ? 'Tam ekrandan çık' : 'Tam ekran';
+  }
+}
+
+function exitGameFullscreen() {
+  setFullscreenView('');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
+for (const button of fullscreenButtons) {
+  button.addEventListener('click', async () => {
+    if (fullscreenView) {
+      exitGameFullscreen();
+      return;
+    }
+    setFullscreenView(button.dataset.fullscreen);
+    window.scrollTo(0, 0);
+    // The expanded layout also works on iPhones and in standalone mode.
+    if (!document.fullscreenEnabled || navigator.standalone) return;
+    try {
+      await document.documentElement.requestFullscreen();
+      if (!fullscreenView && document.fullscreenElement) await document.exitFullscreen();
+    } catch {
+      // Keep the expanded layout if browser fullscreen is unavailable.
+    }
+  });
+}
+
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement === document.documentElement) {
+    nativeFullscreen = true;
+  } else if (nativeFullscreen) {
+    nativeFullscreen = false;
+    setFullscreenView('');
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && fullscreenView && !document.fullscreenElement) exitGameFullscreen();
+});
 
 function newScore() {
   return { points: 0, correct: 0, wrong: 0, streak: 0, bestStreak: 0 };
@@ -221,6 +294,7 @@ function checkAnswer(button, value) {
   stats.total++;
   if (isCorrect) {
     stats.correct++;
+    renderStrength(true);
   } else {
     button.dataset.status = 'wrong';
   }
@@ -376,6 +450,7 @@ get('duel-start').addEventListener('click', () => {
 function showView(focus) {
   const hash = location.hash.slice(1);
   const viewId = ['pratik', 'duello', 'kurallar', 'ilerleme'].includes(hash) ? hash : 'baslangic';
+  if (fullscreenView && fullscreenView !== viewId) exitGameFullscreen();
   if (viewId !== 'duello' && duelPhase === 'playing') {
     clearInterval(duelTimer);
     duelPhase = 'ready';
@@ -400,6 +475,7 @@ document.querySelector('.skip').addEventListener('click', (event) => {
 });
 window.addEventListener('hashchange', () => showView(true));
 renderStats();
+renderStrength();
 startRound();
 showView(false);
 

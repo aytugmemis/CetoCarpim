@@ -228,3 +228,59 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
   .combo-burst::before, .combo-burst::after { display: none; }
   @keyframes combo-hold { to { opacity: 1; } }
 }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.game-controls, .duel-heading { display: flex; align-items: center; gap: 8px; }
+.game-controls { flex-wrap: wrap; }
+.duel-heading { justify-content: space-between; }
+.fullscreen-button {
+  display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; min-height: 38px; padding: 7px 10px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 750;
+}
+.fullscreen-button::before { content: ""; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 2px; }
+.fullscreen-button:hover { border-color: #bc89eb; background: #39294f; }
+
+.strength {
+  --arm-growth: 0;
+  display: grid; grid-template-columns: minmax(74px, .55fr) minmax(0, 1fr); align-items: center; gap: 10px;
+  min-height: 92px; margin-bottom: 12px; padding: 8px 14px; border: 1px solid #594173; border-radius: 11px;
+  background: radial-gradient(ellipse at 17% 58%, #6a438755, transparent 54%), #2e2142;
+}
+.strength-art { display: grid; place-items: center; height: 80px; }
+.strength-art img {
+  display: block; width: 80px; height: 80px; object-fit: contain; transform-origin: center bottom;
+  transform: scale(calc(.66 + var(--arm-growth) * .5), calc(.78 + var(--arm-growth) * .35));
+  filter: brightness(calc(.94 + var(--arm-growth) * .24)) drop-shadow(0 0 calc(3px + var(--arm-growth) * 10px) #cc92ffb0);
+  transition: transform 460ms cubic-bezier(.21,.85,.33,1.15), filter 460ms ease;
+}
+.strength-metrics h3 { color: #f1d8ff; font-size: 14px; }
+#strength-level { margin: 0; color: #ffdbac; font-size: 18px; font-weight: 800; }
+#strength-progress { display: block; width: min(100%, 260px); margin: 5px 0; }
+#strength-detail { margin: 0; color: var(--muted); font-size: 11px; }
+@media (prefers-reduced-motion: reduce) {
+  .strength-art img { transition: none; }
+}
+
+.game-fullscreen :is(.sidebar, .topbar, footer, #pratik > .hero, .practice-aside, #duello > .eyebrow, #duello > p) { display: none; }
+.game-fullscreen main {
+  width: min(100%, 880px); margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+.game-fullscreen #pratik .practice-layout { display: block; }
+.game-fullscreen #duello { padding: 0; }
+.game-fullscreen .duel-card { max-width: none; margin-top: 12px; }
+.game-fullscreen :is(.section-bar, .duel-heading) { position: sticky; top: 0; z-index: 3; margin: 0 0 10px; padding: 6px 0; background: var(--bg); }
+.game-fullscreen .duel-heading h1 { font-size: clamp(26px, 5vw, 42px); }
+
+@media (max-width: 575px) {
+  .section-bar { flex-wrap: wrap; }
+  .game-controls { gap: 4px; }
+  .fullscreen-button { padding-inline: 7px; }
+  .fullscreen-button::before { display: none; }
+  .game-fullscreen .quiz { padding: 10px; }
+  .game-fullscreen .strength { min-height: 78px; padding: 4px 10px; }
+  .game-fullscreen .strength-art { height: 68px; }
+  .game-fullscreen .strength-art img { width: 68px; height: 68px; }
+  .game-fullscreen .question-caption { margin-top: 12px; }
+  .game-fullscreen .equation { margin-bottom: 10px; }
+}

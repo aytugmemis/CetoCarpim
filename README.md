@@ -4,6 +4,8 @@ Ortaokul öğrencileri için tam sayılarda çarpma alıştırmaları. Her tur 1
 
 1’e 1 modunda iki oyuncu aynı cihazda sırayla 60 saniye oynar. Alıştırmada ve 1’e 1 modunda ilk doğru cevap 10 puan kazandırır. Art arda her doğru cevap bir öncekinden 5 puan fazla getirir. Yanlış cevap seriyi sıfırlar. Yanıt verildiğinde sıradaki soru otomatik açılır.
 
+İki modda da **Tam ekran** düğmesi oyun alanını genişletir. Tarayıcı izin veriyorsa sistemin tam ekran modu da açılır. Alıştırmadaki doğru cevaplar kol kuvvetini artırır ve ilerleme cihazda saklanır. İlk seviye artışı 2 doğru cevapla gelir. Sonraki artışlar için sırasıyla 4, 6 ve 8 yeni doğru gerekir.
+
 ## GitHub Pages ile yayınlama
 
 1. GitHub’da herkese açık bir depo oluştur. Bu klasörün içeriğini, `index.html` ana dizinde olacak şekilde `main` dalına yükle.

@@ -11,8 +11,8 @@
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script src="./app.js?v=3" defer></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script src="./app.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -58,15 +58,30 @@
 
       <div class="section-bar">
         <h2>Alıştırma</h2>
-        <div class="levels" role="group" aria-label="Zorluk seviyesi">
-          <button type="button" data-level="kolay" aria-pressed="true">Kolay</button>
-          <button type="button" data-level="orta" aria-pressed="false">Orta</button>
-          <button type="button" data-level="zor" aria-pressed="false">Zor</button>
+        <div class="game-controls">
+          <div class="levels" role="group" aria-label="Zorluk seviyesi">
+            <button type="button" data-level="kolay" aria-pressed="true">Kolay</button>
+            <button type="button" data-level="orta" aria-pressed="false">Orta</button>
+            <button type="button" data-level="zor" aria-pressed="false">Zor</button>
+          </div>
+          <button type="button" class="fullscreen-button" data-fullscreen="pratik">Tam ekran</button>
         </div>
       </div>
 
       <div class="practice-layout">
         <article class="card quiz">
+          <section id="strength" class="strength" aria-labelledby="strength-title">
+            <div class="strength-art">
+              <img src="./carpim-atolyesi-kuvvet-kolu.webp" width="380" height="380" alt="Mor ışıklı siyah zırhlı kol">
+            </div>
+            <div class="strength-metrics">
+              <h3 id="strength-title">Kol kuvveti</h3>
+              <p id="strength-level">Seviye 1</p>
+              <progress id="strength-progress" value="0" max="2" aria-label="Sonraki kuvvet seviyesine ilerleme"></progress>
+              <p id="strength-detail"></p>
+              <p id="strength-announcement" class="visually-hidden" role="status"></p>
+            </div>
+          </section>
           <div id="practice-score" class="score-panel" aria-label="Alıştırma skoru">
             <dl class="score-metrics">
               <div><dt>Puan</dt><dd data-stat="points">0</dd></div>
@@ -117,7 +132,10 @@
 
     <section id="duello" class="view secondary" hidden>
       <p class="eyebrow">60 SANİYELİK TURLAR</p>
-      <h1 tabindex="-1">1’e 1<span>.</span></h1>
+      <div class="duel-heading">
+        <h1 tabindex="-1">1’e 1<span>.</span></h1>
+        <button type="button" class="fullscreen-button" data-fullscreen="duello">Tam ekran</button>
+      </div>
       <p>Aynı cihazda sırayla oyna. Bir seride doğru cevaplar 10, 15, 20 puan diye artar. Yanlış cevap seriyi bitirir. En çok puanı alan kazanır.</p>
       <div class="card quiz duel-card">
         <div class="duel-scores" aria-label="Skor tablosu">
