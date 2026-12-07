@@ -6,14 +6,14 @@ const masterUnlockCorrect = maxStrengthLevel * (maxStrengthLevel - 1);
 const timedRoundMs = 60_000;
 const armTileSize = 240;
 const armForms = [
-  { level: 1, name: 'İnce Kol' },
-  { level: 3, name: 'Kaslı Zırh' },
-  { level: 10, name: 'Sargılı Güç' },
-  { level: 25, name: 'Obsidyen Dikenleri' },
-  { level: 45, name: 'Kristal Zırh' },
-  { level: 65, name: 'Gölge Pençesi' },
-  { level: 85, name: 'Titan Zırhı' },
-  { level: 100, name: 'Ay Muhafızı' }
+  { level: 1, name: 'İnce Pati' },
+  { level: 3, name: 'Kaslı Pati' },
+  { level: 10, name: 'Tüylü Pati' },
+  { level: 25, name: 'Mavi Bileklik' },
+  { level: 45, name: 'Altın Rozet' },
+  { level: 65, name: 'Çift Şerit' },
+  { level: 85, name: 'Çanlı Pati' },
+  { level: 100, name: 'Usta Pati' }
 ];
 const armAtlas = new Image();
 const ranges = { kolay: 5, orta: 10, zor: 20 };
@@ -127,14 +127,14 @@ function renderStrength(announce = false) {
   get('strength-detail').textContent = progress + ' / ' + goal + ' doğru · Sonraki seviye';
   get('strength-unlock').hidden = !unlocked;
   get('master-badge').hidden = unlocked;
-  get('master-mode-detail').textContent = unlocked ? 'Tek oyuncu · 60 saniye · Zor' : 'Kol kuvveti 100. seviyede açılır';
+  get('master-mode-detail').textContent = unlocked ? 'Tek oyuncu · 60 saniye · Zor' : 'Pati kuvveti 100. seviyede açılır';
   get('master-lock').hidden = unlocked;
   get('master-game').hidden = !unlocked;
   get('master-fullscreen').hidden = !unlocked;
   const remaining = Math.max(0, masterUnlockCorrect - stats.correct);
   get('master-requirement').textContent = '100. seviyeye ulaşmak için ' + remaining.toLocaleString('tr') + ' doğru cevap kaldı.';
   if (announce && level > strengthLevel) {
-    get('strength-announcement').textContent = unlocked ? '100. seviye! Usta Turu açıldı.' : 'Kol kuvveti seviye ' + level + ' oldu!';
+    get('strength-announcement').textContent = unlocked ? '100. seviye! Usta Turu açıldı.' : 'Pati kuvveti seviye ' + level + ' oldu!';
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       panel.animate(
         [{ boxShadow: '0 0 0 #d695ff00' }, { boxShadow: '0 0 26px #d695ffa0' }, { boxShadow: '0 0 0 #d695ff00' }],
@@ -591,7 +591,7 @@ document.querySelector('.skip').addEventListener('click', (event) => {
 });
 window.addEventListener('hashchange', () => showView(true));
 armAtlas.addEventListener('load', () => renderArm(strengthLevel));
-armAtlas.src = './carpim-atolyesi-kol-formlari.webp';
+armAtlas.src = './carpim-atolyesi-pati-formlari.webp';
 renderStats();
 renderStrength();
 startRound();

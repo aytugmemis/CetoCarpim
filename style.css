@@ -251,6 +251,8 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
   to { opacity: 1; }
 }
 .strength-metrics h3 { color: #3a3676; font-size: 14px; }
+#strength-title { display: flex; align-items: center; gap: 5px; }
+#strength-title .paw { transform: scale(.78); transform-origin: left center; }
 .strength-level { margin: 0; color: #805016; font-size: 18px; font-weight: 800; }
 .strength-level small { color: var(--muted); font-size: 12px; }
 #strength-form-name { margin: 2px 0 0; color: #463d95; font-size: 11px; font-weight: 700; }

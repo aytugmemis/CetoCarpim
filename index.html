@@ -11,8 +11,8 @@
   <link rel="icon" href="./icons/kedi-192.png">
   <link rel="apple-touch-icon" href="./icons/kedi-apple.png">
   <link rel="manifest" href="./manifest.webmanifest?v=8">
-  <link rel="stylesheet" href="./style.css?v=8">
-  <script src="./app.js?v=8" defer></script>
+  <link rel="stylesheet" href="./style.css?v=9">
+  <script src="./app.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -63,7 +63,7 @@
         </a>
         <a class="mode-card master-link" href="#usta">
           <span class="mode-symbol master-symbol" aria-hidden="true"><span class="bell"></span></span>
-          <span><strong>Usta Turu <span id="master-badge">Kilitli</span></strong><small id="master-mode-detail">Kol kuvveti 100. seviyede açılır</small></span>
+          <span><strong>Usta Turu <span id="master-badge">Kilitli</span></strong><small id="master-mode-detail">Pati kuvveti 100. seviyede açılır</small></span>
           <span class="mode-arrow" aria-hidden="true">→</span>
         </a>
       </nav>
@@ -99,14 +99,14 @@
         <article class="card quiz">
           <section id="strength" class="strength" aria-labelledby="strength-title">
             <div class="strength-art">
-              <img id="arm-slim" src="./carpim-atolyesi-ince-kol.webp" width="380" height="380" alt="İnce, hafif zırhlı kol">
-              <img id="arm-strong" src="./carpim-atolyesi-kuvvet-kolu.webp" width="380" height="380" alt="Kaslı, mor ışıklı zırhlı kol" hidden>
-              <canvas id="arm-form" width="240" height="240" role="img" aria-label="Kol formu" hidden></canvas>
+              <img id="arm-slim" src="./carpim-atolyesi-ince-pati.webp" width="240" height="240" alt="İnce siyah kedi patisi">
+              <img id="arm-strong" src="./carpim-atolyesi-kasli-pati.webp" width="240" height="240" alt="Kaslı siyah kedi patisi" hidden>
+              <canvas id="arm-form" width="240" height="240" role="img" aria-label="Pati formu" hidden></canvas>
             </div>
             <div class="strength-metrics">
-              <h3 id="strength-title">Kol kuvveti</h3>
+              <h3 id="strength-title"><span class="paw" aria-hidden="true"></span> Pati kuvveti</h3>
               <p class="strength-level"><span id="strength-level">Seviye 1</span> <small>/ 100</small></p>
-              <p id="strength-form-name">İnce Kol</p>
+              <p id="strength-form-name">İnce Pati</p>
               <progress id="strength-progress" value="0" max="2" aria-label="Sonraki kuvvet seviyesine ilerleme"></progress>
               <p id="strength-detail"></p>
               <a id="strength-unlock" href="#usta" hidden>Usta Turu açıldı <span aria-hidden="true">→</span></a>
@@ -218,7 +218,7 @@
       <div id="master-lock" class="card quiz duel-card master-lock">
         <div class="result">
           <h2>Kilitli</h2>
-          <p id="master-requirement">Kol kuvvetini 100. seviyeye çıkar.</p>
+          <p id="master-requirement">Pati kuvvetini 100. seviyeye çıkar.</p>
           <a class="primary" href="#pratik">Alıştırmaya dön <span aria-hidden="true">→</span></a>
         </div>
       </div>
