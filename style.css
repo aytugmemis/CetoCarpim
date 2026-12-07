@@ -253,12 +253,21 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
   filter: brightness(calc(.94 + var(--arm-growth) * .24)) drop-shadow(0 0 calc(3px + var(--arm-growth) * 10px) #cc92ffb0);
   transition: transform 460ms cubic-bezier(.21,.85,.33,1.15), filter 460ms ease;
 }
+#arm-slim {
+  transform: scale(calc(.84 + var(--arm-growth) * .50), calc(.89 + var(--arm-growth) * .18));
+}
+#arm-strong:not([hidden]) { animation: arm-reveal 380ms ease-out both; }
+@keyframes arm-reveal {
+  from { opacity: .25; }
+  to { opacity: 1; }
+}
 .strength-metrics h3 { color: #f1d8ff; font-size: 14px; }
 #strength-level { margin: 0; color: #ffdbac; font-size: 18px; font-weight: 800; }
 #strength-progress { display: block; width: min(100%, 260px); margin: 5px 0; }
 #strength-detail { margin: 0; color: var(--muted); font-size: 11px; }
 @media (prefers-reduced-motion: reduce) {
   .strength-art img { transition: none; }
+  #arm-strong:not([hidden]) { animation: none; }
 }
 
 .game-fullscreen :is(.sidebar, .topbar, footer, #pratik > .hero, .practice-aside, #duello > .eyebrow, #duello > p) { display: none; }

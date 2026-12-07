@@ -58,6 +58,9 @@ function renderStrength(announce = false) {
   const growth = 1 - Math.exp(-(level - 1 + progress / goal) / 5);
   const panel = get('strength');
   panel.style.setProperty('--arm-growth', growth);
+  const isMuscular = level >= 3;
+  get('arm-slim').hidden = isMuscular;
+  get('arm-strong').hidden = !isMuscular;
   get('strength-level').textContent = 'Seviye ' + level;
   get('strength-progress').max = goal;
   get('strength-progress').value = progress;
