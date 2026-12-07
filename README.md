@@ -1,5 +1,7 @@
 # Çarpım Atölyesi
 
+[Çarpım oyununu oyna](https://aytugmemis.github.io/CetoCarpim/)
+
 Ortaokul öğrencileri için tam sayılarda çarpma alıştırmaları. Her tur 10 sorudan oluşur. Üç zorluk seviyesi, işaret kuralları, ipuçları ve cihazda saklanan ilerleme bilgileri bulunur.
 
 1’e 1 modunda iki oyuncu aynı cihazda sırayla 60 saniye oynar. Alıştırmada ve 1’e 1 modunda ilk doğru cevap 10 puan kazandırır. Art arda her doğru cevap bir öncekinden 5 puan fazla getirir. Yanlış cevap seriyi sıfırlar. Yanıt verildiğinde sıradaki soru otomatik açılır.

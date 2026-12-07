@@ -1,7 +1,7 @@
 'use strict';
 
 const cachePrefix = 'carpim-atolyesi-';
-const cacheName = cachePrefix + 'v11';
+const cacheName = cachePrefix + 'v12';
 const appFiles = [
   './', './index.html', './style.css?v=11', './app.js?v=11', './manifest.webmanifest?v=8',
   './carpim-atolyesi-kedi.webp', './carpim-atolyesi-ince-pati.webp', './carpim-atolyesi-kasli-pati.webp',
