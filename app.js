@@ -596,7 +596,6 @@ function showView(focus) {
   if (focus && viewId !== 'pratik') get(viewId).querySelector('h1').focus();
 }
 
-get('install').addEventListener('click', () => get('install-dialog').showModal());
 document.querySelector('.skip').addEventListener('click', (event) => {
   event.preventDefault();
   get('main').focus();
