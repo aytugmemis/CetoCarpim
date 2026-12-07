@@ -11,8 +11,8 @@
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css?v=6">
-  <script src="./app.js?v=6" defer></script>
+  <link rel="stylesheet" href="./style.css?v=7">
+  <script src="./app.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -75,10 +75,12 @@
             <div class="strength-art">
               <img id="arm-slim" src="./carpim-atolyesi-ince-kol.webp" width="380" height="380" alt="İnce, hafif zırhlı kol">
               <img id="arm-strong" src="./carpim-atolyesi-kuvvet-kolu.webp" width="380" height="380" alt="Kaslı, mor ışıklı zırhlı kol" hidden>
+              <canvas id="arm-form" width="240" height="240" role="img" aria-label="Kol formu" hidden></canvas>
             </div>
             <div class="strength-metrics">
               <h3 id="strength-title">Kol kuvveti</h3>
               <p class="strength-level"><span id="strength-level">Seviye 1</span> <small>/ 100</small></p>
+              <p id="strength-form-name">İnce Kol</p>
               <progress id="strength-progress" value="0" max="2" aria-label="Sonraki kuvvet seviyesine ilerleme"></progress>
               <p id="strength-detail"></p>
               <a id="strength-unlock" href="#usta" hidden>Usta Turu açıldı <span aria-hidden="true">→</span></a>

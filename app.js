@@ -4,6 +4,18 @@ const roundSize = 10;
 const maxStrengthLevel = 100;
 const masterUnlockCorrect = maxStrengthLevel * (maxStrengthLevel - 1);
 const timedRoundMs = 60_000;
+const armTileSize = 240;
+const armForms = [
+  { level: 1, name: 'İnce Kol' },
+  { level: 3, name: 'Kaslı Zırh' },
+  { level: 10, name: 'Sargılı Güç' },
+  { level: 25, name: 'Obsidyen Dikenleri' },
+  { level: 45, name: 'Kristal Zırh' },
+  { level: 65, name: 'Gölge Pençesi' },
+  { level: 85, name: 'Titan Zırhı' },
+  { level: 100, name: 'Ay Muhafızı' }
+];
+const armAtlas = new Image();
 const ranges = { kolay: 5, orta: 10, zor: 20 };
 const signPatterns = [
   [1, 1], [1, -1], [-1, 1], [-1, -1],
@@ -27,6 +39,50 @@ let sound;
 let strengthLevel;
 let fullscreenView = '';
 let nativeFullscreen = false;
+
+function armFormIndex(level) {
+  return armForms.findLastIndex(form => level >= form.level);
+}
+
+function drawArmForm(canvas, level) {
+  if (!armAtlas.naturalWidth) return false;
+  const context = canvas.getContext('2d');
+  if (!context) return false;
+  const formIndex = armFormIndex(level);
+  const form = armForms[formIndex];
+  const nextLevel = armForms[formIndex + 1]?.level ?? maxStrengthLevel + 1;
+  const thickness = 28 * (level - form.level) / Math.max(1, nextLevel - form.level - 1);
+  const size = armTileSize;
+  const sourceX = (formIndex % 4) * size;
+  const sourceY = Math.floor(formIndex / 4) * size;
+  context.clearRect(0, 0, size, size);
+  if (thickness === 0) {
+    context.drawImage(armAtlas, sourceX, sourceY, size, size, 0, 0, size, size);
+  } else {
+    // Stretch each column around the biceps while holding the fist and elbow in place.
+    const upper = 84;
+    const center = 153;
+    context.drawImage(armAtlas, sourceX, sourceY, size, upper, 0, 0, size, upper);
+    for (let x = 0; x < size; x++) {
+      const distance = (x / size - .28) / .29;
+      const lifted = center - thickness * Math.exp(-distance * distance);
+      context.drawImage(armAtlas, sourceX + x, sourceY + upper, 1, center - upper, x, upper, 1, lifted - upper);
+      context.drawImage(armAtlas, sourceX + x, sourceY + center, 1, size - center, x, lifted, 1, size - lifted);
+    }
+  }
+  canvas.toggleAttribute('data-slim', formIndex === 0);
+  canvas.setAttribute('aria-label', form.name + ', seviye ' + level);
+  return true;
+}
+
+function renderArm(level) {
+  const art = get('arm-form');
+  const rendered = drawArmForm(art, level);
+  art.hidden = !rendered;
+  get('arm-slim').hidden = rendered || level >= 3;
+  get('arm-strong').hidden = rendered || level < 3;
+  get('strength-form-name').textContent = armForms[armFormIndex(level)].name;
+}
 
 function readStats() {
   try {
@@ -63,9 +119,7 @@ function renderStrength(announce = false) {
   const growth = .34 * (1 - Math.exp(-phase / 7)) + .66 * phase / (maxStrengthLevel - 1);
   const panel = get('strength');
   panel.style.setProperty('--arm-growth', growth);
-  const isMuscular = level >= 3;
-  get('arm-slim').hidden = isMuscular;
-  get('arm-strong').hidden = !isMuscular;
+  if (level !== strengthLevel) renderArm(level);
   get('strength-level').textContent = 'Seviye ' + level;
   get('strength-progress').max = goal;
   get('strength-progress').value = unlocked ? goal : progress;
@@ -532,6 +586,8 @@ document.querySelector('.skip').addEventListener('click', (event) => {
   get('main').focus();
 });
 window.addEventListener('hashchange', () => showView(true));
+armAtlas.addEventListener('load', () => renderArm(strengthLevel));
+armAtlas.src = './carpim-atolyesi-kol-formlari.webp';
 renderStats();
 renderStrength();
 startRound();

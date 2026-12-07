@@ -7,6 +7,7 @@ Ortaokul öğrencileri için tam sayılarda çarpma alıştırmaları. Her tur 1
 Oyun modlarında **Tam ekran** düğmesi oyun alanını genişletir. Tarayıcı izin veriyorsa sistemin tam ekran modu da açılır. Alıştırmadaki doğru cevaplar kol kuvvetini artırır ve ilerleme cihazda saklanır. İlk seviye artışı 2 doğru cevapla gelir. Sonraki artışlar için sırasıyla 4, 6 ve 8 yeni doğru gerekir.
 
 Kol kuvveti 100. seviyeye kadar gelişir. Toplam 9.900 doğru alıştırma cevabında **Usta Turu** açılır. Bu tek oyunculu modda 60 saniyede zor soruları cevaplayıp seri bonuslarıyla puan toplayabilirsin.
+Kolun kas hattı her seviyede değişir. 1, 3, 10, 25, 45, 65, 85 ve 100. seviyelerde farklı kol çizimleri kullanılır.
 
 ## GitHub Pages ile yayınlama
 

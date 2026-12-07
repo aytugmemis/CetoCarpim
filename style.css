@@ -247,13 +247,13 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
   background: radial-gradient(ellipse at 17% 58%, #6a438755, transparent 54%), #2e2142;
 }
 .strength-art { display: grid; place-items: center; height: 80px; }
-.strength-art img {
+.strength-art :is(img, canvas) {
   display: block; width: 80px; height: 80px; object-fit: contain; transform-origin: center bottom;
   transform: scale(calc(.66 + var(--arm-growth) * .5), calc(.78 + var(--arm-growth) * .35));
   filter: brightness(calc(.94 + var(--arm-growth) * .24)) drop-shadow(0 0 calc(3px + var(--arm-growth) * 10px) #cc92ffb0);
   transition: transform 460ms cubic-bezier(.21,.85,.33,1.15), filter 460ms ease;
 }
-#arm-slim {
+#arm-slim, .strength-art canvas[data-slim] {
   transform: scale(calc(.84 + var(--arm-growth) * .50), calc(.89 + var(--arm-growth) * .18));
 }
 #arm-strong:not([hidden]) { animation: arm-reveal 380ms ease-out both; }
@@ -264,6 +264,7 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
 .strength-metrics h3 { color: #f1d8ff; font-size: 14px; }
 .strength-level { margin: 0; color: #ffdbac; font-size: 18px; font-weight: 800; }
 .strength-level small { color: var(--muted); font-size: 12px; }
+#strength-form-name { margin: 2px 0 0; color: #edc8ff; font-size: 11px; font-weight: 700; }
 #strength-progress { display: block; width: min(100%, 260px); margin: 5px 0; }
 #strength-detail { margin: 0; color: var(--muted); font-size: 11px; }
 #strength-unlock { color: var(--accent); font-size: 12px; font-weight: 800; }
@@ -278,7 +279,7 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
 #master-time { font-size: 17px; font-variant-numeric: tabular-nums; }
 #master-feedback { min-height: 41px; }
 @media (prefers-reduced-motion: reduce) {
-  .strength-art img { transition: none; }
+  .strength-art :is(img, canvas) { transition: none; }
   #arm-strong:not([hidden]) { animation: none; }
 }
 
@@ -301,7 +302,7 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
   .game-fullscreen .quiz { padding: 10px; }
   .game-fullscreen .strength { min-height: 78px; padding: 4px 10px; }
   .game-fullscreen .strength-art { height: 68px; }
-  .game-fullscreen .strength-art img { width: 68px; height: 68px; }
+  .game-fullscreen .strength-art :is(img, canvas) { width: 68px; height: 68px; }
   .game-fullscreen .question-caption { margin-top: 12px; }
   .game-fullscreen .equation { margin-bottom: 10px; }
 }
