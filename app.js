@@ -127,6 +127,7 @@ function renderStrength(announce = false) {
   get('strength-detail').textContent = progress + ' / ' + goal + ' doğru · Sonraki seviye';
   get('strength-unlock').hidden = !unlocked;
   get('master-badge').hidden = unlocked;
+  get('master-mode-detail').textContent = unlocked ? 'Tek oyuncu · 60 saniye · Zor' : 'Kol kuvveti 100. seviyede açılır';
   get('master-lock').hidden = unlocked;
   get('master-game').hidden = !unlocked;
   get('master-fullscreen').hidden = !unlocked;
@@ -216,8 +217,10 @@ function renderScore(id, score, gained = 0) {
   effect.replaceChildren();
   if (gained <= 10) return;
   const burst = document.createElement('span');
+  const bell = document.createElement('span');
+  bell.className = 'bell';
   burst.className = 'combo-burst';
-  burst.textContent = '✦  ' + score.streak + '’li seri  ·  +' + gained + ' puan';
+  burst.append(bell, score.streak + '’li seri · +' + gained + ' puan');
   effect.append(burst);
   burst.addEventListener('animationend', () => burst.remove(), { once: true });
 }
@@ -328,15 +331,16 @@ function playTransition(isCorrect, streak) {
     const context = sound;
     context.resume().then(() => {
       const combo = streak > 1;
-      const notes = combo ? [523, 659, streak >= 4 ? 1047 : 784] : [isCorrect ? 470 : 300];
+      const notes = combo ? [659, 880, streak >= 4 ? 1319 : 1047] : [isCorrect ? 880 : 320];
       for (const [index, frequency] of notes.entries()) {
         const now = context.currentTime + index * .07;
         const tone = context.createOscillator();
         const volume = context.createGain();
+        tone.type = isCorrect ? 'triangle' : 'sine';
         tone.frequency.setValueAtTime(frequency, now);
-        if (!combo) tone.frequency.exponentialRampToValueAtTime(isCorrect ? 710 : 215, now + .12);
+        if (!isCorrect) tone.frequency.exponentialRampToValueAtTime(215, now + .12);
         volume.gain.setValueAtTime(.0001, now);
-        volume.gain.exponentialRampToValueAtTime(.09, now + .016);
+        volume.gain.exponentialRampToValueAtTime(isCorrect ? .065 : .09, now + .012);
         volume.gain.exponentialRampToValueAtTime(.0001, now + .15);
         tone.connect(volume).connect(context.destination);
         tone.start(now);
