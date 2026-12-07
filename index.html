@@ -11,16 +11,17 @@
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
   <aside class="sidebar">
-    <a class="brand" href="#pratik"><span class="brand-icon" aria-hidden="true">×</span><span>Çarpım<br>Atölyesi</span></a>
+    <a class="brand" href="#baslangic"><span class="brand-icon" aria-hidden="true">×</span><span>Çarpım<br>Atölyesi</span></a>
     <div class="nav-label">ATÖLYE</div>
     <nav aria-label="Ana menü">
       <a href="#pratik" data-view="pratik" aria-current="page"><span class="nav-icon" aria-hidden="true">✦</span> Alıştırma</a>
+      <a href="#duello" data-view="duello"><span class="nav-icon" aria-hidden="true">×</span> 1’e 1</a>
       <a href="#kurallar" data-view="kurallar"><span class="nav-icon" aria-hidden="true">▤</span> İşaret kuralları</a>
       <a href="#ilerleme" data-view="ilerleme"><span class="nav-icon" aria-hidden="true">▥</span> İlerlemem</a>
     </nav>
@@ -33,7 +34,24 @@
       <div class="level-tag"><span aria-hidden="true"></span> Ortaokul</div>
     </header>
 
-    <section id="pratik" class="view" aria-label="Alıştırma">
+    <section id="baslangic" class="view welcome">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">TAM SAYILARDA ÇARPMA</p>
+          <h1 tabindex="-1">Çarpım<br>Atölyesi<span>.</span></h1>
+          <div class="welcome-actions">
+            <a class="primary" href="#pratik">Alıştırmaya başla <span aria-hidden="true">→</span></a>
+            <a class="primary secondary-button" href="#duello">1’e 1 oyna</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark one">✦</span><span class="spark two">✧</span>
+          <span class="tile minus">−</span><span class="tile times">×</span><span class="tile plus">+</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="pratik" class="view" aria-label="Alıştırma" hidden>
       <div class="hero">
         <div class="hero-copy">
           <p class="eyebrow"><span aria-hidden="true">✳</span> SAYILAR VE İŞLEMLER</p>
@@ -68,7 +86,6 @@
             <div id="answers" class="answers" role="group" aria-label="Cevap seçenekleri"></div>
             <div class="quiz-footer">
               <button type="button" id="hint" class="text-button" aria-expanded="false" aria-controls="hint-text"><span aria-hidden="true">◇</span> <span id="hint-label">İpucu göster</span></button>
-              <button type="button" id="next" class="primary" hidden>Sonraki soru <span aria-hidden="true">→</span></button>
             </div>
             <p id="hint-text" class="hint-text" hidden></p>
             <div id="feedback" class="feedback" role="status" aria-atomic="true"></div>
@@ -95,6 +112,32 @@
             <div><h3>Bu turda doğru</h3><p><strong id="round-correct">0</strong> / 10</p></div>
           </section>
         </aside>
+      </div>
+    </section>
+
+    <section id="duello" class="view secondary" hidden>
+      <p class="eyebrow">60 SANİYELİK TURLAR</p>
+      <h1 tabindex="-1">1’e 1<span>.</span></h1>
+      <p>Aynı cihazda sırayla oyna. Her doğru cevap 1 puan. En çok puanı alan kazanır.</p>
+      <div class="card quiz duel-card">
+        <div class="duel-scores" aria-label="Skor tablosu">
+          <div>1. oyuncu <strong id="score-one">0</strong></div>
+          <div>2. oyuncu <strong id="score-two">0</strong></div>
+        </div>
+        <div id="duel-intermission" class="result">
+          <h2 id="duel-status" tabindex="-1">1. oyuncu hazır mı?</h2>
+          <button type="button" id="duel-start" class="primary">1. oyuncuyu başlat</button>
+        </div>
+        <div id="duel-play" hidden>
+          <div class="quiz-top">
+            <span id="duel-player" class="quiz-label"></span>
+            <strong id="duel-time" role="timer" aria-label="Kalan süre">60 sn</strong>
+          </div>
+          <p class="question-caption">İşlemin sonucu kaçtır?</p>
+          <div id="duel-equation" class="equation" tabindex="-1"></div>
+          <div id="duel-answers" class="answers" role="group" aria-label="Cevap seçenekleri"></div>
+          <div id="duel-feedback" class="feedback" role="status" aria-atomic="true"></div>
+        </div>
       </div>
     </section>
 

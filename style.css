@@ -188,4 +188,22 @@ dialog li { margin-bottom: 10px; line-height: 1.45; }
 }
 @media (max-width: 359px) {
   .hero h1 { font-size: 29px; }
+  nav a { gap: 2px; font-size: 11px; }
+  nav .nav-icon { display: none; }
+}
+
+.welcome .hero { min-height: 385px; }
+.welcome-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.secondary-button { background: #fff5d2; color: var(--ink); }
+.secondary-button:hover { background: #fffbed; }
+.duel-card { max-width: 720px; margin-top: 24px; }
+.duel-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.duel-scores div { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 9px 12px; border-radius: 9px; background: #faefc4; font-size: 13px; font-weight: 750; }
+.duel-scores div:last-child { background: #e8efe0; }
+.duel-scores strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+#duel-time { font-size: 17px; font-variant-numeric: tabular-nums; }
+#duel-start { margin-top: 16px; }
+#duel-feedback { min-height: 41px; }
+@media (max-width: 760px) {
+  .welcome .hero { min-height: 280px; }
 }

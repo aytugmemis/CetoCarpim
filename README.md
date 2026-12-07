@@ -2,6 +2,8 @@
 
 Ortaokul öğrencileri için tam sayılarda çarpma alıştırmaları. Her tur 10 sorudan oluşur. Üç zorluk seviyesi, işaret kuralları, ipuçları ve cihazda saklanan ilerleme bilgileri bulunur.
 
+1’e 1 modunda iki oyuncu aynı cihazda sırayla 60 saniye oynar. Her doğru cevap 1 puan kazandırır. Yanıt verildiğinde sıradaki soru otomatik açılır.
+
 ## GitHub Pages ile yayınlama
 
 1. GitHub’da herkese açık bir depo oluştur. Bu klasörün içeriğini, `index.html` ana dizinde olacak şekilde `main` dalına yükle.
